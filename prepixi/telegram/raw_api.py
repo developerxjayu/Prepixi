@@ -130,11 +130,16 @@ class RawTelegramClient:
 
     @staticmethod
     def _parse_response(method: str, response: httpx.Response) -> Any:
-        response.raise_for_status()
         try:
             data = response.json()
-        except ValueError as exc:
-            raise TelegramAPIError(f"Telegram {method}: invalid JSON response") from exc
+        except ValueError:
+            # Non-JSON body: only retry server-side/rate-limit statuses.
+            if response.status_code == 429 or response.status_code >= 500:
+                response.raise_for_status()
+            raise TelegramAPIError(
+                f"Telegram {method}: HTTP {response.status_code}",
+                error_code=response.status_code,
+            ) from None
         if data.get("ok"):
             return data.get("result")
         description = str(data.get("description", "unknown error"))

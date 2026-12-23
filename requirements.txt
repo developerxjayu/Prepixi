@@ -1,10 +1,15 @@
-# Prepixi runtime dependencies (pinned to versions verified 2026-12).
-# Python >= 3.11 required.
-aiogram>=3.34,<4
+# Prepixi runtime dependencies (versions verified on Python 3.11+ / 3.14; 2026-12).
+# NOTE: Telegram is accessed through the bundled raw Bot API client
+# (prepixi/telegram/raw_api.py) rather than a framework wrapper, so Bot API
+# 10.x methods (sendRichMessageDraft, setMySettings, stopped_message_generation…)
+# are available immediately. No aiogram/aiohttp dependency is required.
 google-genai>=3.12,<4
 httpx>=0.28,<1
 aiosqlite>=0.21,<1
 python-dotenv>=1.0,<2
 Pillow>=11,<13
+
+# Optional text extraction for document attachments. If missing, Prepixi
+# degrades gracefully with a clear user-facing note instead of crashing.
 PyMuPDF>=1.24,<2
 python-docx>=1.1,<2

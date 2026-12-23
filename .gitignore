@@ -28,4 +28,7 @@ venv/
 .mypy_cache/
 .ruff_cache/
 .coverage
-htmlcov/attachments/
+htmlcov/
+
+# User-provided attachments folder
+attachments/
